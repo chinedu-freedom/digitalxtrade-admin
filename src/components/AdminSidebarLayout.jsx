@@ -267,6 +267,7 @@ export default function AdminSidebarLayout({ children }) {
       submenu: [
         { label: 'Investment Plans', path: '/admin/staking-plans' },
         { label: 'Expiring Investments', path: '/admin/investments/expiring' },
+        { label: 'Expired Investments', path: '/admin/investments/expired' },
         { label: 'All Investment Logs', path: '/admin/reports/staking' },
         { label: 'Earning Holidays', path: '/admin/setting/earning-holidays' },
       ],

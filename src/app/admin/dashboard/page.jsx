@@ -37,6 +37,7 @@ import {
   Layers,
   LifeBuoy,
   Coins,
+  CheckCircle2,
 } from 'lucide-react';
 
 export default function AdminDashboardPage() {
@@ -484,6 +485,14 @@ export default function AdminDashboardPage() {
                     <Clock className="w-4 h-4 text-amber-600" /> Expiring Investments
                   </span>
                   <ArrowUpRight className="w-4 h-4 text-amber-600" />
+                </button>
+              </Link>
+              <Link href="/admin/investments/expired" className="block w-full">
+                <button className="w-full flex items-center justify-between bg-emerald-50 hover:bg-emerald-100/80 text-emerald-900 border border-emerald-200 rounded-xl px-4 py-2 text-xs font-bold transition-all cursor-pointer">
+                  <span className="flex items-center gap-2.5">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600" /> Expired Investments
+                  </span>
+                  <ArrowUpRight className="w-4 h-4 text-emerald-600" />
                 </button>
               </Link>
               <Link href="/admin/plan/manage" className="block w-full">
