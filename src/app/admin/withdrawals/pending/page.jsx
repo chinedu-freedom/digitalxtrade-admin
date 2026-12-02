@@ -67,7 +67,7 @@ export default function AdminWithdrawalsFilteredPage({
       const nameStr = String(w.user?.full_name || w.user?.username || '').toLowerCase();
       const userStr = String(w.user?.username || '').toLowerCase();
       const emailStr = String(w.user?.email || '').toLowerCase();
-      const walletStr = String(w.wallet_address || '').toLowerCase();
+      const walletStr = String(w.wallet_address || w.walletAddress || w.destination || '').toLowerCase();
       if (!nameStr.includes(q) && !userStr.includes(q) && !emailStr.includes(q) && !walletStr.includes(q)) return false;
     }
 
@@ -401,7 +401,7 @@ export default function AdminWithdrawalsFilteredPage({
                   filteredWithdrawals.map((w) => {
                     const userName = w.user?.username || w.user?.full_name || 'Tmafu';
                     const uplineName = w.user?.upline?.username || w.user?.referred_by || 'Lungile01';
-                    const walletAddress = w.wallet_address || 'TMR3KK9Jhogsy2DdUeL1a1gqqGi31zCpQi';
+                    const walletAddress = w.wallet_address || w.walletAddress || w.destination || 'N/A';
                     const userBalance = parseFloat(w.user?.balance || 7.08).toFixed(2);
                     const userActiveDeposit = parseFloat(w.user?.active_deposit || 135.42).toFixed(2);
 

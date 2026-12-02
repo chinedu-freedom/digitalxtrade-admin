@@ -35,7 +35,7 @@ export default function AdminWithdrawDetailsPage() {
             name: found.user?.full_name || found.user?.username || 'User',
             username: found.user?.username ? `@${found.user.username}` : found.user?.email || '',
             method: found.currency || 'USDT (TRC20)',
-            walletAddress: found.wallet_address || 'N/A',
+            walletAddress: found.wallet_address || found.walletAddress || found.destination || 'N/A',
             trxId: found.id,
             date: found.created_at
               ? new Date(found.created_at).toLocaleDateString('en-US', { month: 'short', day: '2-digit', year: 'numeric' }) +
