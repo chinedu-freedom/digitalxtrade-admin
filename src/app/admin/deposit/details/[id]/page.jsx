@@ -386,7 +386,7 @@ export default function AdminDepositDetailsPage() {
                         </p>
                       </div>
                       <span className="text-[11px] font-semibold text-slate-600 bg-white px-2.5 py-1 rounded-md border border-slate-200 self-start sm:self-auto">
-                        Selected: <strong className={targetWallet === 'profit' ? 'text-emerald-600' : 'text-[#0085d0]'}>{targetWallet === 'profit' ? 'Profit Balance' : 'Deposit Balance'}</strong>
+                        Selected: <strong className={targetWallet === 'profit' ? 'text-emerald-600' : 'text-[#0085d0]'}>{targetWallet === 'profit' ? 'Available Wallet' : 'Investment Plan'}</strong>
                       </span>
                     </div>
 
@@ -410,11 +410,11 @@ export default function AdminDepositDetailsPage() {
                         />
                         <div className="space-y-0.5">
                           <div className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-                            <span>Deposit Balance (Capital)</span>
+                            <span>Investment Plan (Active Stake)</span>
                             <span className="text-[10px] bg-blue-100 text-[#0085d0] font-bold px-1.5 py-0.5 rounded">Standard</span>
                           </div>
                           <p className="text-[11px] text-slate-500 leading-relaxed">
-                            Credits user's investment capital balance. Used to generate daily active trading yields.
+                            Stakes funds into user's active investment plan to generate daily/hourly returns.
                           </p>
                         </div>
                       </label>
@@ -438,11 +438,11 @@ export default function AdminDepositDetailsPage() {
                         />
                         <div className="space-y-0.5">
                           <div className="text-xs font-bold text-slate-900 flex items-center gap-1.5">
-                            <span>Profit Balance (Earnings)</span>
+                            <span>Available Balance (Direct Wallet)</span>
                             <span className="text-[10px] bg-emerald-100 text-emerald-700 font-bold px-1.5 py-0.5 rounded">Withdrawable</span>
                           </div>
                           <p className="text-[11px] text-slate-500 leading-relaxed">
-                            Credits user's profit earnings directly. Immediately withdrawable by user without early capital fee.
+                            Credits user's unified crypto balance directly without staking into a plan.
                           </p>
                         </div>
                       </label>

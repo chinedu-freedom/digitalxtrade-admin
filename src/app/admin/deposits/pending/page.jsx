@@ -472,9 +472,9 @@ export default function AdminDepositsFilteredPage({
                         className="mt-0.5 text-[#0085d0] focus:ring-[#0085d0]"
                       />
                       <div className="text-xs">
-                        <span className="font-bold text-slate-900">Deposit Balance (Capital)</span>
+                        <span className="font-bold text-slate-900">Investment Plan (Active Stake)</span>
                         <p className="text-[11px] text-slate-500 mt-0.5">
-                          Adds funds to user's investment capital balance (yields daily returns).
+                          Stakes funds into user's active investment plan to generate returns.
                         </p>
                       </div>
                     </label>
@@ -496,9 +496,9 @@ export default function AdminDepositsFilteredPage({
                         className="mt-0.5 text-emerald-600 focus:ring-emerald-600"
                       />
                       <div className="text-xs">
-                        <span className="font-bold text-slate-900">Profit Balance (Earnings)</span>
+                        <span className="font-bold text-slate-900">Available Balance (Direct Wallet)</span>
                         <p className="text-[11px] text-slate-500 mt-0.5">
-                          Adds funds directly to user's withdrawable profit earnings.
+                          Credits user's unified crypto balance directly without staking.
                         </p>
                       </div>
                     </label>
