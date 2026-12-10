@@ -80,7 +80,7 @@ export default function AdminSidebarLayout({ children }) {
       const next = [...prev, id];
       try {
         localStorage.setItem('admin_read_notif_ids', JSON.stringify(next));
-      } catch (e) {}
+      } catch (e) { }
       return next;
     });
   };
@@ -99,7 +99,7 @@ export default function AdminSidebarLayout({ children }) {
       const next = Array.from(new Set([...prev, ...allIds]));
       try {
         localStorage.setItem('admin_read_notif_ids', JSON.stringify(next));
-      } catch (e) {}
+      } catch (e) { }
       return next;
     });
   };
@@ -346,9 +346,8 @@ export default function AdminSidebarLayout({ children }) {
     <div className="h-screen overflow-hidden bg-[#f3f5f9] text-slate-800 font-sans flex">
       {/* Left Sidebar Drawer (Full Height Top-to-Bottom) */}
       <aside
-        className={`fixed lg:static inset-y-0 left-0 z-30 w-64 bg-[#091630] border-r border-[#142343] text-slate-300 transform transition-transform duration-300 ease-in-out flex flex-col h-full shrink-0 ${
-          mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
-        }`}
+        className={`fixed lg:static inset-y-0 left-0 z-30 w-64 bg-[#091630] border-r border-[#142343] text-slate-300 transform transition-transform duration-300 ease-in-out flex flex-col h-full shrink-0 ${mobileOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'
+          }`}
       >
         <div className="h-16 px-6 flex items-center border-b border-[#142343] shrink-0 min-h-[64px]">
           <Link href="/admin/dashboard" className="flex items-center space-x-2.5">
@@ -385,20 +384,18 @@ export default function AdminSidebarLayout({ children }) {
                   <div key={item.label} className="space-y-1">
                     <button
                       onClick={() => toggleSubmenu(item.label)}
-                      className={`w-full px-3.5 py-2.5 rounded-lg text-xs font-semibold flex items-center justify-between transition-all ${
-                        isParentActive
-                          ? 'text-white font-bold'
-                          : 'text-slate-300 hover:text-white hover:bg-[#122347]'
-                      }`}
+                      className={`w-full px-3.5 py-2.5 rounded-lg text-xs font-semibold flex items-center justify-between transition-all ${isParentActive
+                        ? 'text-white font-bold'
+                        : 'text-slate-300 hover:text-white hover:bg-[#122347]'
+                        }`}
                     >
                       <div className="flex items-center gap-3">
                         <Icon className="w-4 h-4 text-slate-400" />
                         <span>{item.label}</span>
                       </div>
                       <ChevronDown
-                        className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ml-2 ${
-                          isSubOpen ? 'rotate-180' : ''
-                        }`}
+                        className={`w-3.5 h-3.5 text-slate-400 transition-transform duration-200 ml-2 ${isSubOpen ? 'rotate-180' : ''
+                          }`}
                       />
                     </button>
 
@@ -412,11 +409,10 @@ export default function AdminSidebarLayout({ children }) {
                               key={sub.path}
                               href={sub.path}
                               onClick={() => setMobileOpen(false)}
-                              className={`flex items-center justify-between py-2 px-3.5 rounded-lg text-xs font-medium transition-all ${
-                                isSubActive
-                                  ? 'bg-[#5b5bf5] text-white font-bold shadow-md'
-                                  : 'text-slate-400 hover:text-white hover:bg-[#122347]'
-                              }`}
+                              className={`flex items-center justify-between py-2 px-3.5 rounded-lg text-xs font-medium transition-all ${isSubActive
+                                ? 'bg-[#5b5bf5] text-white font-bold shadow-md'
+                                : 'text-slate-400 hover:text-white hover:bg-[#122347]'
+                                }`}
                             >
                               <div className="flex items-center gap-2.5">
                                 <span className="w-1.5 h-1.5 rounded-full bg-current opacity-70" />
@@ -453,11 +449,10 @@ export default function AdminSidebarLayout({ children }) {
                   key={item.label}
                   href={item.path}
                   onClick={() => setMobileOpen(false)}
-                  className={`px-3.5 py-2.5 rounded-lg text-xs font-semibold flex items-center gap-3 transition-all ${
-                    isActive
-                      ? 'bg-[#5b5bf5] text-white shadow-md font-bold'
-                      : 'text-slate-300 hover:text-white hover:bg-[#122347]'
-                  }`}
+                  className={`px-3.5 py-2.5 rounded-lg text-xs font-semibold flex items-center gap-3 transition-all ${isActive
+                    ? 'bg-[#5b5bf5] text-white shadow-md font-bold'
+                    : 'text-slate-300 hover:text-white hover:bg-[#122347]'
+                    }`}
                 >
                   <Icon className={`w-4 h-4 ${isActive ? 'text-white' : 'text-slate-400'}`} />
                   <span>{item.label}</span>
