@@ -270,6 +270,8 @@ export default function AdminEditPlanPage() {
                     <SelectContent searchable={false} className="bg-white border-slate-200 text-slate-800 shadow-lg">
                       <SelectItem value="Hourly" className="text-slate-800 hover:bg-slate-100 font-bold">Hourly</SelectItem>
                       <SelectItem value="Daily" className="text-slate-800 hover:bg-slate-100 font-bold">Daily</SelectItem>
+                      <SelectItem value="After Hours" className="text-slate-800 hover:bg-slate-100 font-bold">After Specific Hours</SelectItem>
+                      <SelectItem value="After Days" className="text-slate-800 hover:bg-slate-100 font-bold">After Specific Days</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
@@ -289,7 +291,7 @@ export default function AdminEditPlanPage() {
                       className="w-full h-11 bg-transparent border-0 outline-none px-4 text-slate-800 text-xs font-sans placeholder-slate-400 font-mono"
                     />
                     <div className="h-11 bg-slate-100 border-l border-slate-200 px-4 text-xs font-bold text-slate-700 flex items-center shrink-0 select-none">
-                      Days
+                      {(paymentPeriod === 'Hourly' || paymentPeriod === 'After Hours') ? 'Hours' : 'Days'}
                     </div>
                   </div>
                 </div>
