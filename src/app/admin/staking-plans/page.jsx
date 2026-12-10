@@ -43,11 +43,17 @@ export default function AdminStakingPlansPage() {
             planStatus = 'Active';
           }
 
+          const isHourPlan = p.paymentPeriod === 'Hourly' || p.paymentPeriod === 'After Hours' || Boolean(p.durationHours);
+          const durLabel = isHourPlan
+            ? `${p.durationHours || p.duration_days || p.durationDays || 24} Hours`
+            : `${p.duration_days || p.durationDays || 30} Days`;
+
           return {
             ...p,
             id: p.id || p._id,
             name: p.title || p.name || 'Investment Plan',
-            duration: `${p.duration_days || p.durationDays || 30} Days`,
+            duration: durLabel,
+            durationLabel: durLabel,
             days: p.duration_days || p.durationDays || 30,
             duration_days: p.duration_days || p.durationDays || 30,
             min_amount: minAmt,
@@ -218,7 +224,7 @@ export default function AdminStakingPlansPage() {
                             ∞ Lifetime
                           </span>
                         ) : (
-                          <span>{plan.duration_days || plan.days || 30} Days</span>
+                          <span>{plan.durationLabel || plan.duration || `${plan.duration_days || plan.days || 30} Days`}</span>
                         )}
                       </td>
 

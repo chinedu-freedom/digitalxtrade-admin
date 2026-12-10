@@ -7,7 +7,7 @@ import { Clock, User, Wallet, Loader2, ArrowUpRight, Search, Filter } from 'luci
 import { toast } from 'react-toastify';
 import api from '../../../../lib/api';
 
-export default function ActiveInvestmentsPage() {
+export default function ExpiringInvestmentsPage() {
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -19,10 +19,7 @@ export default function ActiveInvestmentsPage() {
         setLoading(true);
         const res = await api.get('/admin/investments/expiring');
         if (res.data?.success && Array.isArray(res.data.items)) {
-          const sorted = [...res.data.items].sort(
-            (a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime()
-          );
-          setItems(sorted);
+          setItems(res.data.items);
         }
       } catch (err) {
         console.error('Failed to load expiring investments:', err);
@@ -50,16 +47,16 @@ export default function ActiveInvestmentsPage() {
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <div>
             <h1 className="text-xl font-bold text-slate-800 tracking-wide flex items-center gap-2.5">
-              <Clock className="w-5 h-5 text-emerald-500" /> Active Investments
+              <Clock className="w-5 h-5 text-amber-500" /> Expiring Investments
             </h1>
             <p className="text-xs text-slate-500 mt-0.5">
-              All currently active investments sorted by most recent investment time
+              Live monitoring countdown of active deposits maturing soon across all users
             </p>
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="text-xs font-bold px-3 py-1.5 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200">
-              ● {items.length} Active Investments
+            <span className="text-xs font-bold px-3 py-1.5 rounded-full bg-amber-50 text-amber-800 border border-amber-200">
+              ● {items.length} Investments Expiring
             </span>
           </div>
         </div>

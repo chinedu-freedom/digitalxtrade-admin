@@ -63,8 +63,12 @@ export default function AdminEditPlanPage() {
           setPlanLabel(target.planLabel || target.tier || 'Plan 1');
           setPaymentPeriod(target.payment_period || target.paymentPeriod || 'Daily');
 
-          const durDays = target.duration_days ?? target.durationDays ?? (target.durationHours ? Math.ceil(target.durationHours / 24) : 30);
-          setDuration(durDays > 0 ? durDays.toString() : '30');
+          const pp = target.payment_period || target.paymentPeriod || (target.durationHours ? 'Hourly' : 'Daily');
+          const isHourPlan = pp === 'Hourly' || pp === 'After Hours';
+          const durVal = isHourPlan
+            ? (target.durationHours ?? target.duration_days ?? target.durationDays ?? 24)
+            : (target.duration_days ?? target.durationDays ?? (target.durationHours ? Math.ceil(target.durationHours / 24) : 30));
+          setDuration(durVal > 0 ? durVal.toString() : '30');
 
           let currentStatus = (target.status || target.badge || 'ACTIVE').toUpperCase();
           if (['STARTER', 'RUNNING', 'ACTIVE'].includes(currentStatus)) {
@@ -140,11 +144,11 @@ export default function AdminEditPlanPage() {
         is_active: status === 'ACTIVE' || status === 'COMING_SOON',
         payment_period: paymentPeriod,
         paymentPeriod: paymentPeriod,
-        duration_days: durInt,
-        durationDays: durInt,
-        durationHours: null,
-        duration_unit: 'Days',
-        durationUnit: 'Days',
+        duration_days: (paymentPeriod === 'Hourly' || paymentPeriod === 'After Hours') ? null : durInt,
+        durationDays: (paymentPeriod === 'Hourly' || paymentPeriod === 'After Hours') ? null : durInt,
+        durationHours: (paymentPeriod === 'Hourly' || paymentPeriod === 'After Hours') ? durInt : null,
+        duration_unit: (paymentPeriod === 'Hourly' || paymentPeriod === 'After Hours') ? 'Hours' : 'Days',
+        durationUnit: (paymentPeriod === 'Hourly' || paymentPeriod === 'After Hours') ? 'Hours' : 'Days',
         without_time_limit: false,
         tiers: [{
           name: planLabel || 'Plan 1',
